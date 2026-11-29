@@ -36,6 +36,11 @@
       .cell:hover {
         background-color: #222222;
       }
+
+      .taablicaWynikuw {
+        width: 300px;
+        background-color: black;
+      }
     </style>
 
   </head>
@@ -49,6 +54,7 @@
     </header>
 
     <main class="container ">
+   
       
       <div class="text-center p-5">
         <h2><span class="text-warning">X</span> Zaczyna</h2>
@@ -56,8 +62,29 @@
       </div>
 
       <div class="d-flex justify-content-center">
+        <div class="justify-content-center p-5">
+
+          <div class="taablicaWynikuw text-center border border-info border-3">
+          <div class="row g-0 border-bottom border-info">
+            <div class="col-4 p-2 border">Wygrane X</div>
+            <div class="col-4 p-2 border">Wygrane O</div>
+            <div class="col-4 p-2 border">Remisy</div>
+          </div>
+          <div class="row g-0">
+            <div class="col-4 p-2 border" id="scoreX">0</div>
+            <div class="col-4 p-2 border" id="scoreO">0</div>
+            <div class="col-4 p-2 border" id="scoreDraw">0</div>
+          </div>
+        </div>
+
+
+      </div>
         <div class="gameBD">
           <div class="row g-0 h-100" id="board" alt="board">
+          </div>
+          <div class="d-flex justify-content-center gap-3 my-4">
+            <button id="newGaameButton" class="btn btn-success">Nowa runda</button>
+            <button id="resetButton" class="btn btn-danger">Resetuj wyniki</button>
           </div>
         </div>
       </div>
