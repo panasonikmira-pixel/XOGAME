@@ -41,11 +41,24 @@
         width: 300px;
         background-color: black;
       }
+
+      .popupBG{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.90);
+      z-index: 1000;
+    }
+
     </style>
 
   </head>
 
   <body class="d-flex flex-column min-vh-100">
+
+    
 
     <header class="headerBG">
       <div class="container">
@@ -54,7 +67,27 @@
     </header>
 
     <main class="container ">
-   
+
+      <div id="popup" class="popupBG d-flex justify-content-center align-items-center">
+      <div class="bg-dark border border-info p-4" style="width: 400px;">
+        <h2 class="text-center mb-3">Podaj imiona graczy</h2>
+        
+        <div class="mb-2">
+          <label class="form-label">Imie gracza X:</label>
+          <input type="text" id="playerX" class="form" placeholder="Gracz X">
+        </div>
+        
+        <div class="mb-2">
+          <label class="form-label">Imie gracza O:</label>
+          <input type="text" id="playerO" class="form" placeholder="Gracz O">
+        </div>
+
+        <div id="errorMessege" class="text-danger mt-2 d-none">Wpisz imiona obu graczy</div>
+        <button onclick="startRegistr()" class="btn btn-primary w-100 mt-3">Rozpocznij gre</button>
+      </div>
+    </div>
+
+      
       
       <div class="text-center p-5">
         <h2><span class="text-warning">X</span> Zaczyna</h2>
@@ -94,6 +127,8 @@
     <footer class="footerBG mt-auto p-2 text-center">Autor: MP</footer>
 
     <script>
+
+    function paintBoard(){
       const board = document.getElementById('board');
       for (let i = 0; i < 9; i++) {
         board.innerHTML += `
@@ -112,6 +147,8 @@
           </div>
         `;
       }
+    }
+      
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
