@@ -146,20 +146,38 @@
         board.innerHTML += `
           <div class="col-4 border border-info border-2 p-2 d-flex align-items-center">
             <div class="row g-0 w-100">
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class=" col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
             </div>
           </div>
         `;
       }
     }
+
+    let currentPlayer = 'X';
+
+    function makeMove(cell) {
+      if (cell.innerText !== '') {
+        return;
+      }
+      cell.innerText = currentPlayer;
+      if (currentPlayer === 'X') {
+        cell.classList.add('text-danger');
+        currentPlayer = 'O';               
+      } else {
+        cell.classList.add('text-info'); 
+        currentPlayer = 'X';              
+      }
+
+    }
+
       
     </script>
 
