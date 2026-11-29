@@ -16,7 +16,6 @@
       }
       .footerBG{
         background-color: #1a237e;
-
       }
       .logo {
         font-size: 35px;
@@ -36,29 +35,23 @@
       .cell:hover {
         background-color: #222222;
       }
-
       .taablicaWynikuw {
         width: 300px;
         background-color: black;
       }
-
       .popupBG{
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.90);
-      z-index: 1000;
-    }
-
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.90);
+        z-index: 1000;
+      }
     </style>
-
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-
-    
 
     <header class="headerBG">
       <div class="container">
@@ -66,29 +59,27 @@
       </div>
     </header>
 
-    <main class="container ">
+    <main class="container">
 
       <div id="popup" class="popupBG d-flex justify-content-center align-items-center">
-      <div class="bg-dark border border-info p-4" style="width: 400px;">
-        <h2 class="text-center mb-3">Podaj imiona graczy</h2>
-        
-        <div class="mb-2">
-          <label class="form-label">Imie gracza X:</label>
-          <input type="text" id="playerX" class="form" placeholder="Gracz X">
-        </div>
-        
-        <div class="mb-2">
-          <label class="form-label">Imie gracza O:</label>
-          <input type="text" id="playerO" class="form" placeholder="Gracz O">
-        </div>
+        <div class="bg-dark border border-info p-4" style="width: 400px;">
+          <h2 class="text-center mb-3">Podaj imiona graczy</h2>
+          
+          <div class="mb-2">
+            <label class="form">Imie gracza X:</label>
+            <input type="text" id="playerX" class="form-control" placeholder="Gracz X">
+          </div>
+          
+          <div class="mb-2">
+            <label class="form">Imie gracza O:</label>
+            <input type="text" id="playerO" class="form-control" placeholder="Gracz O">
+          </div>
 
-        <div id="errorMessege" class="text-danger mt-2 d-none">Wpisz imiona obu graczy</div>
-        <button onclick="startRegistr()" class="btn btn-primary w-100 mt-3">Rozpocznij gre</button>
+          <div id="errorMessege" class="text-danger mt-2 d-none">Wpisz imiona obu graczy</div>
+          <button id="startBtn" class="btn btn-primary w-100 mt-3">Rozpocznij gre</button>
+        </div>
       </div>
-    </div>
 
-      
-      
       <div class="text-center p-5">
         <h2 id="ktoZaczyna"><span class="text-warning">X</span> Zaczyna</h2>
         <p class="text-secondary">Kliknij</p>
@@ -96,25 +87,22 @@
 
       <div class="d-flex justify-content-center">
         <div class="justify-content-center p-5">
-
           <div class="taablicaWynikuw text-center border border-info border-3">
-          <div class="row g-0 border-bottom border-info">
-            <div class="col-4 p-2 border">Wygrane X</div>
-            <div class="col-4 p-2 border">Wygrane O</div>
-            <div class="col-4 p-2 border">Remisy</div>
-          </div>
-          <div class="row g-0">
-            <div class="col-4 p-2 border" id="scoreX">0</div>
-            <div class="col-4 p-2 border" id="scoreO">0</div>
-            <div class="col-4 p-2 border" id="scoreDraw">0</div>
+            <div class="row g-0 border-bottom border-info">
+              <div class="col-4 p-2 border">Wygrane X</div>
+              <div class="col-4 p-2 border">Wygrane O</div>
+              <div class="col-4 p-2 border">Remisy</div>
+            </div>
+            <div class="row g-0">
+              <div class="col-4 p-2 border" id="scoreX">0</div>
+              <div class="col-4 p-2 border" id="scoreO">0</div>
+              <div class="col-4 p-2 border" id="scoreDraw">0</div>
+            </div>
           </div>
         </div>
 
-
-      </div>
         <div class="gameBD">
-          <div class="row g-0 h-100" id="board" alt="board">
-          </div>
+          <div class="row g-0 h-100" id="board" alt="board"></div>
           <div class="d-flex justify-content-center gap-3 my-4">
             <button id="newGaameButton" class="btn btn-success">Nowa runda</button>
             <button id="resetButton" class="btn btn-danger">Resetuj wyniki</button>
@@ -126,65 +114,71 @@
 
     <footer class="footerBG mt-auto p-2 text-center">Autor: MP</footer>
 
-    <script>
-    function startRegistr() {
-      let playerX = document.getElementById('playerX').value.trim();
-      let playerO = document.getElementById('playerO').value.trim();
-
-      if (playerX === '' || playerO === '') {
-        document.getElementById('errorMessege').classList.remove('d-none');
-      } else {
-        document.getElementById('popup').classList.add('d-none');
-        paintBoard();
-      }
-  }
- 
-
-    function paintBoard(){
-      const board = document.getElementById('board');
-      for (let i = 0; i < 9; i++) {
-        board.innerHTML += `
-          <div class="col-4 border border-info border-2 p-2 d-flex align-items-center">
-            <div class="row g-0 w-100">
-              <div onclick="makeMove(this)" class=" col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-              <div onclick="makeMove(this)" class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    let currentPlayer = 'X';
-    
-
-    function makeMove(cell) {
-      if (cell.innerText !== '') {
-        return;
-      }
-      cell.innerText = currentPlayer;
-      let ktoZaczyna = document.getElementById("ktoZaczyna");
-      if (currentPlayer === 'X') {
-        cell.classList.add('text-danger');
-        currentPlayer = 'O';   
-        ktoZaczyna.innerHTML = '<span class="text-warning">O</span>';
-      } else {
-        cell.classList.add('text-info'); 
-        currentPlayer = 'X';         
-        ktoZaczyna.innerHTML = '<span class="text-warning">X</span>';     
-      }
-
-    }
-
-      
+    <script
+        src="https://code.jquery.com/jquery-4.0.0.min.js" 
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" 
+        crossorigin="anonymous">
     </script>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+      $(document).ready(function() {
+        let currentPlayer = 'X';
+
+        $('#startBtn').on('click', function() {
+          let playerX = $('#playerX').val().trim();
+          let playerO = $('#playerO').val().trim();
+
+          if (playerX === '' || playerO === '') {
+            $('#errorMessege').removeClass('d-none');
+          } else {
+            $('#popup').addClass('d-none');
+            paintBoard();
+          }
+        });
+
+        function paintBoard(){
+          const $board = $('#board');
+          $board.empty();
+
+          for (let i = 0; i < 9; i++) {
+            $board.append(`
+              <div class="col-4 border border-info border-2 p-2 d-flex align-items-center">
+                <div class="row g-0 w-100">
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+                </div>
+              </div>
+            `);
+          }
+        }
+
+        $('#board').on('click', '.cell', function() {
+          const $cell = $(this);
+
+          if ($cell.text() !== '') {
+            return;
+          }
+          $cell.text(currentPlayer);
+
+          if (currentPlayer === 'X') {
+            $cell.addClass('text-danger');
+            currentPlayer = 'O';
+            $('#ktoZaczyna').html('<span class="text-warning">O</span>');
+          } else {
+            $cell.addClass('text-info');
+            currentPlayer = 'X';
+            $('#ktoZaczyna').html('<span class="text-warning">X</span>');
+          }
+        });
+      });
+    </script>
   </body>
 </html>
