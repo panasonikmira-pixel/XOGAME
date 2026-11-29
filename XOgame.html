@@ -127,6 +127,18 @@
     <footer class="footerBG mt-auto p-2 text-center">Autor: MP</footer>
 
     <script>
+    function startRegistr() {
+      let playerX = document.getElementById('playerX').value.trim();
+      let playerO = document.getElementById('playerO').value.trim();
+
+      if (playerX === '' || playerO === '') {
+        document.getElementById('errorMessege').classList.remove('d-none');
+      } else {
+        document.getElementById('popup').classList.add('d-none');
+        paintBoard();
+      }
+  }
+ 
 
     function paintBoard(){
       const board = document.getElementById('board');
