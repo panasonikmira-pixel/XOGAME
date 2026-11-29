@@ -90,7 +90,7 @@
       
       
       <div class="text-center p-5">
-        <h2><span class="text-warning">X</span> Zaczyna</h2>
+        <h2 id="ktoZaczyna"><span class="text-warning">X</span> Zaczyna</h2>
         <p class="text-secondary">Kliknij</p>
       </div>
 
@@ -162,18 +162,22 @@
     }
 
     let currentPlayer = 'X';
+    
 
     function makeMove(cell) {
       if (cell.innerText !== '') {
         return;
       }
       cell.innerText = currentPlayer;
+      let ktoZaczyna = document.getElementById("ktoZaczyna");
       if (currentPlayer === 'X') {
         cell.classList.add('text-danger');
-        currentPlayer = 'O';               
+        currentPlayer = 'O';   
+        ktoZaczyna.innerHTML = '<span class="text-warning">O</span>';
       } else {
         cell.classList.add('text-info'); 
-        currentPlayer = 'X';              
+        currentPlayer = 'X';         
+        ktoZaczyna.innerHTML = '<span class="text-warning">X</span>';     
       }
 
     }
