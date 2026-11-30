@@ -67,12 +67,12 @@
           
           <div class="mb-2">
             <label class="form">Imie gracza X:</label>
-            <input type="text" id="playerX" class="form-control" placeholder="Gracz X">
+            <input type="text" id="playerX" class="form" placeholder="Gracz X">
           </div>
           
           <div class="mb-2">
             <label class="form">Imie gracza O:</label>
-            <input type="text" id="playerO" class="form-control" placeholder="Gracz O">
+            <input type="text" id="playerO" class="form" placeholder="Gracz O">
           </div>
 
           <div id="errorMessege" class="text-danger mt-2 d-none">Wpisz imiona obu graczy</div>
@@ -124,10 +124,25 @@
     <script>
       $(document).ready(function() {
         let currentPlayer = 'X';
+        let cells = [];
+        let bigBoard = [null, null, null, null, null, null, null, null, null];
+        let activeBoardIndex = null;
+        let scoreX = 0;
+        let scoreO = 0;
+        let playerX = '';
+        let playerO = '';
+        let scoreDraw = 0;
+        let gameActive = true;
+
+        for (let i = 0; i < 9; i++) {
+          cells.push([null, null, null, null, null, null, null, null, null]);
+        }
+
+
 
         $('#startBtn').on('click', function() {
-          let playerX = $('#playerX').val().trim();
-          let playerO = $('#playerO').val().trim();
+          playerX = $('#playerX').val().trim();
+          playerO = $('#playerO').val().trim();
 
           if (playerX === '' || playerO === '') {
             $('#errorMessege').removeClass('d-none');
