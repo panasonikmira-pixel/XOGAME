@@ -157,21 +157,34 @@
           $board.empty();
 
           for (let i = 0; i < 9; i++) {
-            $board.append(`
-              <div class="col-4 border border-info border-2 p-2 d-flex align-items-center">
-                <div class="row g-0 w-100">
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
-                  <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+              let bigCells = '';
+              for (let j = 0; j < 9; j++) {
+                bigCells += `<div class="col-4 border border-light cell d-flex justify-content-center align-items-center" data-board="${i}" data-cell="${j}"></div>`;
+              }
+
+              $board.append(`
+                <div class="col-4 border border-info border-2 p-2 d-flex align-items-center" data-board="${i}">
+                  <div class="row g-0 w-100">
+                    ${bigCells}
+                  </div>
                 </div>
-              </div>
-            `);
+              `);
+
+            // $board.append(`
+            //   <div class="col-4 border border-info border-2 p-2 d-flex align-items-center">
+            //     <div class="row g-0 w-100">
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //       <div class="col-4 border border-light cell d-flex justify-content-center align-items-center"></div>
+            //     </div>
+            //   </div>
+            // `);
           }
         }
 
