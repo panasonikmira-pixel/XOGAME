@@ -306,7 +306,30 @@
           $('#ktoZaczyna').html('Ruch: <span class="text-warning">' + playerX + '</span>');
           paintBoard();
         });
-        
+
+        $('#resetButton').on('click', function() {
+          scoreX = 0;
+          scoreO = 0;
+          scoreDraw = 0;
+
+          $('#scoreX').text(0);
+          $('#scoreO').text(0);
+          $('#scoreDraw').text(0);
+
+          cells = [];
+          for (let i = 0; i < 9; i++) {
+            cells.push([null, null, null, null, null, null, null, null, null]);
+          }
+
+          bigBoard = [null, null, null, null, null, null, null, null, null];
+          activeBoardIndex = null;
+          gameActive = true;
+          currentPlayer = 'X';
+
+          $('#ktoZaczyna').html('Ruch: <span class="text-warning">' + playerX + '</span>');
+          paintBoard();
+        });
+
       });
     </script>
   </body>
