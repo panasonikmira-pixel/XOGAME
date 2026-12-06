@@ -226,6 +226,29 @@
             return;
           }
 
+
+
+          if (bigBoard[cIdx] != null) {
+            activeBoardIndex = null;
+          } else {
+            activeBoardIndex = cIdx;
+          }
+
+          $('.mini-board').removeClass('border-warning');
+          $('.mini-board').addClass('border-info');
+
+          if (activeBoardIndex != null) {
+            $('.mini-board[data-board="' + activeBoardIndex + '"]').removeClass('border-info');
+            $('.mini-board[data-board="' + activeBoardIndex + '"]').addClass('border-warning');
+          } else {
+            for (let i = 0; i < 9; i++) {
+              if (bigBoard[i] == null) {
+                $('.mini-board[data-board="' + i + '"]').removeClass('border-info');
+                $('.mini-board[data-board="' + i + '"]').addClass('border-warning');
+              }
+            }
+          }
+
           if (currentPlayer == 'X') {
             currentPlayer = 'O';
             $('#ktoZaczyna').html('Ruch: <span class="text-info">' + playerO + '</span>');
@@ -233,7 +256,7 @@
             currentPlayer = 'X';
             $('#ktoZaczyna').html('Ruch: <span class="text-warning">' + playerX + '</span>');
           }
-        
+          
         });
 
 
