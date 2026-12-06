@@ -158,6 +158,7 @@
         }
 
         $('#board').on('click', '.cell', function(){
+          cells[bIdx][cIdx] = currentPlayer;
           const bIdx = Number($(this).data('board'));
           const cIdx = Number($(this).data('cell'));
        
@@ -176,6 +177,70 @@
 
         
         });
+
+
+
+
+        cells[bIdx][cIdx] = currentPlayer;
+        $(this).text(currentPlayer);
+
+        if (currentPlayer == 'X') {
+          $(this).addClass('text-warning');
+        } else {
+          $(this).addClass('text-info');
+        }
+
+        let miniWin = checkWin(cells[bIdx]);
+
+        if (miniWin != null) {
+          bigBoard[bIdx] = miniWin;
+          let currentMiniBoard = $('.mini-board[data-board="' + bIdx + '"]');
+          
+          if (miniWin == 'X') {
+            currentMiniBoard.addClass('bg-danger bg-opacity-25');
+          } else if (miniWin == 'O') {
+            currentMiniBoard.addClass('bg-info bg-opacity-25');
+          } else {
+            currentMiniBoard.addClass('bg-secondary bg-opacity-25');
+          }
+        }
+
+        
+        if (bigBoard[cIdx] != null) {
+          activeBoardIndex = null;
+        } else {
+          activeBoardIndex = cIdx;
+        }
+
+        $('.mini-board').removeClass('border-warning');
+        $('.mini-board').addClass('border-info');
+
+        if (activeBoardIndex != null) {
+          $('.mini-board[data-board="' + activeBoardIndex + '"]').removeClass('border-info');
+          $('.mini-board[data-board="' + activeBoardIndex + '"]').addClass('border-warning');
+        } else {
+          for (let i = 0; i < 9; i++) {
+            if (bigBoard[i] == null) {
+              $('.mini-board[data-board="' + i + '"]').removeClass('border-info');
+              $('.mini-board[data-board="' + i + '"]').addClass('border-warning');
+            }
+          }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         $('#startBtn').on('click', function() {
@@ -197,7 +262,7 @@
           for (let i = 0; i < 9; i++) {
               let bigCells = '';
               for (let j = 0; j < 9; j++) {
-                bigCells += `<div class="col-4 border border-light cell d-flex justify-content-center align-items-center" data-board="${i}" data-cell="${j}"></div>`;
+                bigCells += `<div class="col-4 border border-light cell d-flex justify-content-center align-items-center mini-board" data-board="${i}" data-cell="${j}"></div>`;
               }
 
               $board.append(`
