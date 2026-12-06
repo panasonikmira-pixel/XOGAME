@@ -256,7 +256,7 @@
             currentPlayer = 'X';
             $('#ktoZaczyna').html('Ruch: <span class="text-warning">' + playerX + '</span>');
           }
-          
+
         });
 
 
@@ -292,7 +292,21 @@
           }
         }
 
+        $('#newGaameButton').on('click', function() {
+          cells = [];
+          for (let i = 0; i < 9; i++) {
+            cells.push([null, null, null, null, null, null, null, null, null]);
+          }
 
+          bigBoard = [null, null, null, null, null, null, null, null, null];
+          activeBoardIndex = null;
+          gameActive = true;
+          currentPlayer = 'X';
+
+          $('#ktoZaczyna').html('Ruch: <span class="text-warning">' + playerX + '</span>');
+          paintBoard();
+        });
+        
       });
     </script>
   </body>
