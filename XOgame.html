@@ -157,6 +157,26 @@
           return null;
         }
 
+        $('#board').on('click', '.cell', function(){
+          const bIdx = Number($(this).data('board'));
+          const cIdx = Number($(this).data('cell'));
+       
+          if(!gameActive){
+            return;
+          }
+
+          if(activeBoardIndex !== null && activeBoardIndex !== bIdx){
+            return;
+          }
+
+          if (cells[bIdx][cIdx] !== null) {
+            return;
+          }
+
+
+        
+        });
+
 
         $('#startBtn').on('click', function() {
           playerX = $('#playerX').val().trim();
