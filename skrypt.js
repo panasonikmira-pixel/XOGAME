@@ -10,10 +10,19 @@ $(document).ready(function() {
         let scoreDraw = 0;
         let gameActive = true;
 
+
         for (let i = 0; i < 9; i++) {
           cells.push([null, null, null, null, null, null, null, null, null]);
         }
 
+
+
+        /**********************************************
+        nazwa funkcji: checkWin
+        opis funkcji: Sprawdza czy na podanej planszy 3x3 jest wygrana w rzedach, kolumnach lub na ukos albo czy jest remis
+        parametry: boardCells - tablica z 9 polami planszy
+        zwracany typ i opis: string lub null - zwraca 'X' lub 'O' jak ktos wygral, 'DRAW' przy remisie, albo null jak gra trwa dalej
+       ***********************************************/
         function checkWin(boardCells) {
           const winCombos = [ [0, 1, 2] , [3 , 4, 5] , [6, 7,8] , [0 ,4 ,8] , [2, 4, 6] , [0, 3 ,6] , [1 ,4 ,7] , [2 ,5 ,8]];
 
@@ -33,6 +42,13 @@ $(document).ready(function() {
           return null;
         }
         
+
+        /**********************************************
+        nazwa funkcji: obsluga klikniecia .cell
+        opis funkcji: Obsluguje klikniecie w pojedyncze pole, wstawia X lub O, sprawdza wygrana na malej i duzej planszy oraz zmienia ture gracza
+        parametry: obiekty typu this
+        zwracany typ i opis: brak (void) - funkcja przerywa dzialanie przez return przy blednym ruchu lub koncu gry
+        ***********************************************/
 
         $('#board').on('click', '.cell', function(){
           const bIdx = Number($(this).data('board'));
@@ -135,7 +151,12 @@ $(document).ready(function() {
 
         });
 
-
+        /**********************************************
+        nazwa funkcji: obsluga klikniecia #startBtn
+        opis funkcji: Pobiera imiona graczy z formularza, sprawdza czy nie sa puste, chowa okienko startowe i rysuje plansze
+        parametry: brak
+        zwracany typ i opis: funkcja nic nie zwraca, ukrywa okno startowe (lub pokazuje blad) i wywoluje rysowanie planszy
+        ***********************************************/
         $('#startBtn').on('click', function() {
           playerX = $('#playerX').val().trim();
           playerO = $('#playerO').val().trim();
@@ -149,6 +170,12 @@ $(document).ready(function() {
           }
         });
 
+          /**********************************************
+          nazwa funkcji: paintBoard
+          opis funkcji: Czysci glowny kontener i generuje w petli 9 malych plansz po 9 pol do gry
+          parametry: brak
+          zwracany typ i opis: funkcja nic nie zwraca, wstawia wygenerowany kod HTML planszy 9x9 bezposrednio na strone
+          ***********************************************/
           function paintBoard(){
           const $board = $('#board');
           $board.empty();
@@ -169,6 +196,13 @@ $(document).ready(function() {
           }
         }
 
+
+        /**********************************************
+        nazwa funkcji: obsluga klikniecia #newGaameButton
+        opis funkcji: Resetuje stan planszy i rozpoczyna nowa runde z zachowaniem dotychczasowych wynikow graczy
+        parametry: brak
+        zwracany typ i opis: funkcja nic nie zwraca, czysci tablice w pamieci, ustawia ruch na gracza X i odswieza plansze
+        ***********************************************/
         $('#newGaameButton').on('click', function() {
           cells = [];
           for (let i = 0; i < 9; i++) {
@@ -184,6 +218,15 @@ $(document).ready(function() {
           paintBoard();
         });
 
+
+
+
+        /**********************************************
+        nazwa funkcji: obsluga klikniecia #resetButton
+        opis funkcji: Zeruje licznik wygranych i remisow oraz czysci plansze do stanu poczatkowego
+        parametry: brak
+        zwracany typ i opis: funkcja nic nie zwraca, zeruje liczniki w tabeli wynikow i resetuje cala plansze
+        ***********************************************/
         $('#resetButton').on('click', function() {
           scoreX = 0;
           scoreO = 0;
@@ -208,3 +251,4 @@ $(document).ready(function() {
         });
 
       });
+      
